@@ -5,3 +5,8 @@
 *.p12
 *.pfx
 .DS_Store
+
+*.cer
+*.crt
+*.der
+*.mobileconfig
