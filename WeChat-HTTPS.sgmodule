@@ -1,0 +1,13 @@
+#!name=WeChat
+#!system=mac
+#!desc=Bypass system proxy and HTTP processing for wechat.com. Route WeChat and children DIRECT. Keep article HTTPS.
+[General]
+skip-proxy = %APPEND% wechat.com, *.wechat.com
+always-raw-tcp-hosts = %APPEND% wechat.com, *.wechat.com
+
+[Rule]
+PROCESS-NAME,/Applications/WeChat.app/,DIRECT,include-children
+DOMAIN-SUFFIX,wechat.com,WiFi Route
+
+[URL Rewrite]
+^http://mp\.weixin\.qq\.com/(s(?:[/?].*)?)$ https://mp.weixin.qq.com/$1 302

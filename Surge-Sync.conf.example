@@ -1,0 +1,22 @@
+[General]
+
+[Proxy]
+Proton JP318 = wireguard, section-name=Proton-JP318
+
+[Proxy Group]
+WiFi Route = subnet, default = DIRECT, 'SSID:jt-byod' = "Proton JP318"
+
+[Rule]
+FINAL,WiFi Route
+
+[MITM]
+skip-server-cert-verify = true
+h2 = true
+# HTTPS rewrite modules append their own MITM hostnames.
+
+[WireGuard Proton-JP318]
+private-key = <PRIVATE-KEY>
+self-ip = <SELF-IP>
+self-ip-v6 = <SELF-IP-V6>
+dns-server = 10.2.0.1, 2a07:b944::2:1
+peer = <WIREGUARD-PEER>

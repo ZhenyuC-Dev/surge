@@ -1,0 +1,7 @@
+*.conf
+*.iosinterface
+*.key
+*.pem
+*.p12
+*.pfx
+.DS_Store

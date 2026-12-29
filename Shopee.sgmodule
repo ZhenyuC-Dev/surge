@@ -1,0 +1,13 @@
+#!name=Shopee
+#!desc=拦截广告、追踪和搜索预填，保留普通搜索。
+[Rule]
+DOMAIN-SUFFIX,tracking.shopee.sg,REJECT
+DOMAIN,dem.shopee.com,REJECT
+
+[URL Rewrite]
+^https://shopee\.sg/api/v4/banner/batch_list_by_spaces(?:\?|$) _ reject
+^https://shopee\.sg/api/v4/search/get_mall_prefill(?:\?|$) _ reject
+^https://shopee\.sg/api/v4/search/search_prefills(?:\?|$) _ reject
+
+[MITM]
+hostname = %APPEND% shopee.sg

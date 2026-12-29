@@ -1,0 +1,13 @@
+#!name=Taobao
+#!desc=Hide Taobao coupon overlays, homepage top banner and sponsored cards. Keep the navigation and shopping APIs.
+[Rule]
+# Sukka Reject Base (https://ruleset.skk.moe) - selected Simba ad redirects
+DOMAIN,click.mz.simba.taobao.com,REJECT
+DOMAIN,click.tz.simba.taobao.com,REJECT
+
+[Body Rewrite]
+# Extend the CSS string in Taobao's shared desktop navigation bundle.
+http-response ^https://o\.alicdn\.com(?::443)?/tbhome/tbnav/index\.js(?:\?|$) \.redpacketFloat\s*\{ .tbh-superbanner,.tb-pick-content-item:has(.p4p-page-num),.tb-pick-content-item:has(a[href*='click.mz.simba.taobao.com/'],a[href*='click.tz.simba.taobao.com/']),.redpacketFloat,.experimentRedPackageFloat,.experimentRedPackagePop,.expRedPackagePop,.rpRemindFloatWrapper,.couponsPopWrapper{display:none!important}.redpacketFloat{
+
+[MITM]
+hostname = %APPEND% o.alicdn.com

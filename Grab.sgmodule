@@ -1,0 +1,17 @@
+#!name=Grab
+[Rule]
+DOMAIN-SUFFIX,mkt.grab.com,REJECT
+DOMAIN,d1sqeilehvo50q.cloudfront.net,REJECT
+DOMAIN,d1vdc5jl481bv7.cloudfront.net,REJECT
+DOMAIN,dcbg8834x812w.cloudfront.net,REJECT
+DOMAIN-SUFFIX,mcd-gateway.grabtaxi.com,REJECT
+DOMAIN,huawei-video-ads-cms.grab.com,REJECT
+DOMAIN-SUFFIX,huawei-image-ads-cms.grab.com,REJECT
+DOMAIN-WILDCARD,*-ads-cms.grab.com,REJECT
+
+[URL Rewrite]
+^https://api\.grab\.com(?::443)?/ads(?:/|\?|$) _ reject
+^https://api\.grab\.com(?::443)?/adseventtracker(?:/|\?|$) _ reject
+
+[MITM]
+hostname = %APPEND% -p.grabtaxi.com, api.grab.com

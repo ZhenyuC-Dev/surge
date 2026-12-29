@@ -1,0 +1,6 @@
+#!name=Mac Listeners
+#!system=mac
+
+[General]
+http-listen = 0.0.0.0
+socks5-listen = 0.0.0.0

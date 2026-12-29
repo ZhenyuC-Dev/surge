@@ -1,0 +1,5 @@
+#!name=Sukka Reject Base
+#!desc=Snapshot 2026-12-21. 152346 domains, excluding five WeChat DNS hosts. Keep Sukka-Reject-Base.list alongside this module.
+# https://ruleset.skk.moe/List/domainset/reject.conf
+[Rule]
+DOMAIN-SET,Sukka-Reject-Base.list,REJECT
